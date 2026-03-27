@@ -56,6 +56,7 @@ header{
     height: 10vh;
     margin: 0;
     position: fixed;
+    transition: 0.5s;
 }
 
 .search {
@@ -99,6 +100,12 @@ header{
  fill: #9e9ea7;
  width: 1rem;
  height: 1rem;
+}
+
+.logo{
+ margin-top: -7vh;
+ width: 80px;
+ border:1px solid white ;
 }
 
 .cart img{
@@ -214,30 +221,48 @@ scale:0.1;
     background-size: contain; 
 }
 
-.IW-h1{
+.IW-text-container {
     position: absolute;
-    text-align: center;
-    right:1vw;
-    top:6vh;
+    right: 1vw;
+    top: 6vh;
     width: 23vw;
-
+    display: flex;
+    flex-direction: column;
+    gap: 1vh; 
+    text-align: center;
 }
 
-.IW-p{
-    position: absolute;
-    right:1vw;
-    width: 21vw;
-    top:15vh;
-    font-size:0.75em;
+
+.IW-h1 {
+    position: relative;
+    width: 100%;
+    background-color: rgb(23, 47, 97);
+    margin: 0;
+    top: auto;
+    right: auto;
+    
 }
 
-.IW-prize{
+.IW-p {
+    position: relative; 
+    width: 96%;  
+    font-size: 0.75em;
+    background-color: rgba(22, 44, 92, 1);
+    margin: 0; 
+    right: auto;
+    top: auto;
+    text-align: left;
+    padding:1vh;
+}
+
+.IW-price{
     text-align: center;
     width:25vw;
     font-size: 1.25em;
     position: absolute;
     top:87%;
     left:2vw;
+    
 }
 
 .close{
@@ -293,13 +318,14 @@ scale:0.1;
 }
 
 
-.IW-fullprize{
+.IW-fullprice{
     text-align: center;
     width:25vw;
-    font-size: 2.5em;
+    font-size: 2em;
     position: absolute;
     top:75%;
     left:2vw;
+    
 }
 
 /* Cart window */
@@ -477,13 +503,14 @@ main{
 
 .item p{
     color: rgb(255, 255, 255);
-float   : left;
+float: left;
  margin-top: -2vh;
  margin-left: 2vw;
 }
 .item h1{
     color: rgb(255, 255, 255);
     margin-top: 0;
+    font-size:1.5em;
 }
 
 .item button{
