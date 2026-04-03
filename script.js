@@ -1,3 +1,5 @@
+//інформація до предметів
+
 let infovault = [
     "",
     "Graphics chip: GeForce RTX 5060 Ti<br>Memory size: 8 GB<br>Memory type: GDDR7<br>Memory bus width: 128 bit<br>Cooling system type: Active<br>",
@@ -15,8 +17,10 @@ let infovault = [
     "Memory size: 8 GB<br>Memory type: DDR4 SDRAM<br>Memory frequency: 2666 MHz<br>Purpose: For desktop PCs<br>Memory timing scheme: CL19<br>Number of sticks: 1",
     "Memory size: 32 GB<br>Memory type: DDR5 SDRAM<br>Memory frequency: 6000 MHz<br>Purpose: For desktop PCs<br>Memory timing scheme: CL30-36-36<br>Number of sticks: 2"
 ];
-
+//основні елементи
 const cartclipboard = document.querySelector('.cartwindow').innerHTML;
+let priceforeverything = 0;
+let priceforeverythingtext = document.querySelector('h3');
 
 let number = 0;
 const items = document.querySelectorAll('.item');
@@ -27,20 +31,21 @@ const InfoWindow = document.querySelector('.infowindow');
 const IWitemcount = InfoWindow.querySelector(".IW-count");
 const IWitemcountplus = InfoWindow.querySelector(".plus");
 const IWitemcountminus = InfoWindow.querySelector(".minus");
+let buyall = document.querySelector(".buyall")
 
 
 let currentActiveItem = null;
 
-
+//закриття вікна інформації
 IWclose.addEventListener('click', () => {
     InfoWindow.style.scale = "0";
     InfoWindow.style.opacity = "0";
     InfoWindow.style.bottom = "60vh";
     currentActiveItem = null; 
-    cartitemsadd()
+
 });
 
-
+//додати один предмет у вікні інформації
 IWitemcountplus.addEventListener('click', () => {
     if (currentActiveItem) {
         let count = +currentActiveItem.getAttribute("itemcount") + 1;
@@ -49,7 +54,7 @@ IWitemcountplus.addEventListener('click', () => {
         updateFullPrice(count); 
     }
 });
-
+//відняти один предмет у вікні інформації
 IWitemcountminus.addEventListener('click', () => {
     if (currentActiveItem) {
         let count = +currentActiveItem.getAttribute("itemcount") - 1;
@@ -60,7 +65,7 @@ IWitemcountminus.addEventListener('click', () => {
     }
 });
 
-
+//оновлення пової ціни (price * amount_of_item)
 function updateFullPrice(count) {
     if (!currentActiveItem) return;
     const p = currentActiveItem.querySelector('p');
@@ -71,13 +76,14 @@ function updateFullPrice(count) {
     InfoWindow.querySelector('.IW-fullprice').textContent = fullPrice;
 
 }
-
+//для кожного предмету
 items.forEach(item => {
+    //створюється каунтер кількості цього предмету
     item.setAttribute("itemcount", 0);
 
     const itembuybutton = item.querySelector('button');
     
-
+    //і івент на кнопку "buy item"
     itembuybutton.addEventListener("click", (e) => {
         e.stopPropagation(); 
         let newCount = 1 + +item.getAttribute("itemcount");
@@ -85,7 +91,7 @@ items.forEach(item => {
         console.log("Item count:", newCount);
     });
 
-
+//відкриття вікна інформації
     item.addEventListener('click', () => {
         currentActiveItem = item;
 
@@ -118,7 +124,7 @@ items.forEach(item => {
     });
 });
 
-
+//пошук :D
 let input = document.querySelector('.input');
 input.addEventListener("input", function(event) {
     let input_variable = input.value.trim().toLowerCase();
@@ -135,33 +141,51 @@ input.addEventListener("input", function(event) {
     });
 });
 
-
+//речі для кошика
 const main = document.querySelector('main');
 const introduser = document.querySelector('.introduser');
 const cartbutton = document.querySelector('.cart');
 const cartwindow = document.querySelector('.cartwindow');
 let cartwindowopen = 0;
-
+//відкривалочка кошика
 cartbutton.addEventListener("click", function() {
     if (cartwindowopen == 0) {
         main.style.display = "none";
         introduser.style.display = "none";
         cartwindow.style.display = "flex";
         cartwindowopen = 1;
-
+        priceforeverything = 0;
         for (let i = 0; i < items.length; i++) {
-cartitemsadd(i)
+        cartitemsadd(i)
+        priceforeverythingtext.innerHTML = "Price for everything: $" + +priceforeverything
 }
+//кнопочка для покупки всього що в кошику
+        buyall = document.querySelector(".buyall");
+        buyall.addEventListener("click", () => {
+            console.log("Buy all clicked");
+            // Simulate buying all items
+            if (priceforeverything > 0) {
+                alert(`Purchase successful! Total: $${priceforeverything.toFixed(2)}`);
+                window.location.reload();
+            } else {
+                alert("Cart is empty! Add items before buying.");
+                window.location.reload();
+            }
+        });
     } else {
             cartwindow.innerHTML = cartclipboard;
+            priceforeverythingtext = document.querySelector('h3');
+            buyall = document.querySelector(".buyall")
         main.style.display = "block";
         introduser.style.display = "block";
         cartwindow.style.display = "none";
         cartwindowopen = 0;
+     
+        priceforeverything = 0;
 
     }
 });
-
+//це згортання хедеру вверх і вниз
 let header = document.querySelector("header")
 let lastScrollTop = 0;
 
@@ -177,7 +201,7 @@ window.addEventListener('scroll', function() {
     lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
 }, false);
 
-
+//додає предмети в кошик коли його відкривають
 function cartitemsadd(functionnumber) {
 
 const maincartitem = document.querySelector('.cartitem');
@@ -190,15 +214,23 @@ clonedItem.setAttribute("itemnumber", functionnumber + 2);
 clonedItem.querySelector('h1').textContent = items[functionnumber].querySelector('h1').textContent;
 clonedItem.querySelector('img').src = items[functionnumber].querySelector('img').src;
 clonedItem.querySelector('.C-price').textContent = items[functionnumber].querySelector('p').textContent.replace("Price: ", "Price for one: ");
+clonedItem.querySelector('.C-fullprice').textContent = "Full price: $" + Math.round((+items[functionnumber].querySelector('p').textContent.replace("Price: $", "") * items[functionnumber].getAttribute("itemcount")) * 100) / 100;
 clonedItem.querySelector('.C-count').textContent = items[functionnumber].getAttribute("itemcount");
 
+priceforeverything = Math.round((priceforeverything + (+items[functionnumber].querySelector('p').textContent.replace("Price: $", "") * items[functionnumber].getAttribute("itemcount"))) * 100) / 100
+
+
+
+if (items[functionnumber].getAttribute("itemcount") == 0){
+   clonedItem.style.display = "none";
+}
 
 maincartitem.style.display = "none";
 forcartitems()
 }
 
 
-
+//а це застосовує інформацію для предметів кошику
 function forcartitems(){
 let cartitems = cartwindow.querySelectorAll('.cartitem');
 cartitems.forEach(citem => {
